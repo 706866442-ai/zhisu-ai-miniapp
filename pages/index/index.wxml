@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="banner-wrap">
+    <view class="banner">
+      <view class="banner-mask"></view>
+      <view class="banner-content">
+        <view class="banner-title">智塑</view>
+        <view class="banner-subtitle">基于面部特征分析与场景理解，输出更适合个人风格的 AI 妆造推荐方案。</view>
+        <view class="banner-tags">
+          <view class="banner-tag">AI测脸</view>
+          <view class="banner-tag">场景化推荐</view>
+          <view class="banner-tag">可持续变现</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice">
+    <text class="notice-icon">🔔</text>
+    <text>点击切换不同妆造场景与风格方案</text>
+  </view>
+
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goAnalyze">
+      <view class="quick-circle" style="background: linear-gradient(135deg,#4F7BFF,#5AA7FF);">脸</view>
+      <view class="quick-label">AI测脸</view>
+    </view>
+    <view class="quick-item" bindtap="goLookbook">
+      <view class="quick-circle" style="background: linear-gradient(135deg,#43E2C5,#56D6A9);">妆</view>
+      <view class="quick-label">妆造方案</view>
+    </view>
+    <view class="quick-item" bindtap="goScenario">
+      <view class="quick-circle" style="background: linear-gradient(135deg,#FF5454,#FF7A7A);">景</view>
+      <view class="quick-label">场景推荐</view>
+    </view>
+    <view class="quick-item" bindtap="goProfile">
+      <view class="quick-circle" style="background: linear-gradient(135deg,#FFB32C,#FFC94C);">我</view>
+      <view class="quick-label">我的</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">妆造学习</view>
+    <view class="tabs">
+      <view class="tab {{activeTab === 'daily' ? 'active' : ''}}" data-tab="daily" bindtap="switchTab">日常场景</view>
+      <view class="tab {{activeTab === 'date' ? 'active' : ''}}" data-tab="date" bindtap="switchTab">约会场景</view>
+    </view>
+  </view>
+
+  <view class="cards">
+    <block wx:for="{{cards}}" wx:key="title">
+      <view class="card">
+        <view class="card-cover {{item.cover}}">
+          <view class="cover-overlay"></view>
+          <view class="cover-text">{{item.tag}}</view>
+        </view>
+        <view class="card-title">{{item.title}}</view>
+        <view class="card-desc">{{item.desc}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="bottom-item active">
+      <text class="bottom-icon">⌂</text>
+      <text>首页</text>
+    </view>
+    <view class="bottom-item" bindtap="goProfile">
+      <text class="bottom-icon">◌</text>
+      <text>我的</text>
+    </view>
+  </view>
+</view>

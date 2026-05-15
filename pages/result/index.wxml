@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="card status-card">
+    <view class="result-title">分析结果</view>
+    <view class="result-desc">{{message}}</view>
+    <view class="mode-tag" wx:if="{{mode}}">当前模式：{{mode}}</view>
+    <view class="mode-sub" wx:if="{{modelInfo}}">模型：{{modelInfo.provider}} / {{modelInfo.model}}</view>
+    <view class="mode-warn" wx:if="{{fallbackReason}}">回退原因：{{fallbackReason}}</view>
+  </view>
+
+  <view class="card" wx:if="{{faceInfo}}">
+    <view class="section-title">面部基础信息</view>
+    <view class="grid">
+      <view class="grid-item"><text class="label">检测人脸数</text><text class="value">{{faceCount}}</text></view>
+      <view class="grid-item"><text class="label">脸型判断</text><text class="value">{{faceInfo.faceShape}}</text></view>
+      <view class="grid-item"><text class="label">肤色倾向</text><text class="value">{{faceInfo.skinTone}}</text></view>
+      <view class="grid-item"><text class="label">图片质量</text><text class="value">{{faceInfo.quality}}</text></view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{features}}">
+    <view class="section-title">五官特征</view>
+    <view class="feature-item">眼部：{{features.eye}}</view>
+    <view class="feature-item">鼻部：{{features.nose}}</view>
+    <view class="feature-item">唇部：{{features.lip}}</view>
+  </view>
+
+  <view class="card" wx:if="{{advice}}">
+    <view class="section-title">妆造建议</view>
+    <view class="advice-item"><text class="advice-label">底妆：</text>{{advice.base}}</view>
+    <view class="advice-item"><text class="advice-label">眉形：</text>{{advice.eyebrow}}</view>
+    <view class="advice-item"><text class="advice-label">眼妆：</text>{{advice.eyeMakeup}}</view>
+    <view class="advice-item"><text class="advice-label">唇妆：</text>{{advice.lip}}</view>
+    <view class="advice-item" wx:if="{{advice.blush}}"><text class="advice-label">腮红：</text>{{advice.blush}}</view>
+    <view class="advice-item" wx:if="{{advice.hairstyle}}"><text class="advice-label">发型：</text>{{advice.hairstyle}}</view>
+  </view>
+
+  <view class="card" wx:if="{{sceneAdvice}}">
+    <view class="section-title">场景化建议</view>
+    <view class="advice-item"><text class="advice-label">日常：</text>{{sceneAdvice.daily}}</view>
+    <view class="advice-item"><text class="advice-label">约会：</text>{{sceneAdvice.date}}</view>
+    <view class="advice-item"><text class="advice-label">面试：</text>{{sceneAdvice.interview}}</view>
+    <view class="advice-item"><text class="advice-label">拍照：</text>{{sceneAdvice.photo}}</view>
+  </view>
+
+  <view class="card" wx:if="{{tips.length}}">
+    <view class="section-title">使用提醒</view>
+    <block wx:for="{{tips}}" wx:key="index">
+      <view class="tip-item">• {{item}}</view>
+    </block>
+  </view>
+
+  <button class="btn-secondary" bindtap="goBack">返回重新上传</button>
+  <button class="btn-ghost" bindtap="goHome">回到首页</button>
+</view>

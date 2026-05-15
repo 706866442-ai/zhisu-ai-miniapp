@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="list-card">
+    <view class="list-item">
+      <view class="item-title">历史分析</view>
+      <view class="item-desc">记录不同时间段的面部分析与推荐结果</view>
+      <view class="badge">3 条记录</view>
+    </view>
+    <view class="list-item">
+      <view class="item-title">收藏方案</view>
+      <view class="item-desc">保存你喜欢的妆造风格与场景方案</view>
+      <view class="badge">8 个收藏</view>
+    </view>
+    <view class="list-item">
+      <view class="item-title">会员服务</view>
+      <view class="item-desc">后续可扩展深度分析、专属建议与无限生成</view>
+      <view class="badge">可变现入口</view>
+    </view>
+    <view class="list-item">
+      <view class="item-title">品牌合作</view>
+      <view class="item-desc">可对接美妆品牌、线下门店与顾问服务</view>
+      <view class="badge">To B / To C</view>
+    </view>
+  </view>
+</view>

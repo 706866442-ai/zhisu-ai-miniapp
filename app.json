@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/analyze/index",
+    "pages/result/index",
+    "pages/lookbook/index",
+    "pages/scenario/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "智塑",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F6FA",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

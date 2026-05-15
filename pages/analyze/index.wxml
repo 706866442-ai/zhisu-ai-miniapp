@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="card hero-card">
+    <view class="hero-title">AI 面部分析</view>
+    <view class="hero-desc">上传一张清晰正脸照片，系统将完成人脸检测、基础特征分析，并返回妆造建议。</view>
+  </view>
+
+  <view class="card status-card">
+    <view class="section-title">后端与模型状态</view>
+    <view class="section-subtitle">先确认后端连通，再上传照片分析。</view>
+    <view class="status-line">
+      <text class="status-dot {{backendOk ? 'ok' : 'bad'}}"></text>
+      <text>{{backendOk ? '后端已连接' : '后端未连接'}}</text>
+    </view>
+    <view wx:if="{{modelStatus}}" class="status-box">
+      <view>运行模式：{{modelStatus.mode || '未知'}}</view>
+      <view>模型服务：{{modelStatus.provider || '未配置'}}</view>
+      <view>模型名称：{{modelStatus.model || '未配置'}}</view>
+      <view>API Key：{{modelStatus.hasApiKey ? '已读取' : '未读取'}}</view>
+      <view class="status-message">{{modelStatus.message}}</view>
+    </view>
+    <button class="btn-secondary small" loading="{{checking}}" bindtap="checkBackendStatus">重新检测</button>
+  </view>
+
+  <view class="card preview-card">
+    <view class="section-title">1. 选择照片</view>
+    <view class="section-subtitle">建议使用单人、无遮挡、光线充足的正脸照片。</view>
+
+    <view wx:if="{{imagePath}}" class="preview-wrap">
+      <image class="preview-image" mode="aspectFill" src="{{imagePath}}"></image>
+    </view>
+    <view wx:else class="placeholder">
+      <text>暂未选择图片</text>
+    </view>
+
+    <view class="actions-row">
+      <button class="btn-primary" bindtap="chooseImage">拍照 / 相册选择</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">2. 开始分析</view>
+    <view class="section-subtitle">前端负责采集与展示，分析逻辑由 FastAPI 后端完成。</view>
+    <button class="btn-primary" loading="{{loading}}" disabled="{{loading || !imagePath}}" bindtap="uploadAndAnalyze">
+      {{loading ? '分析中...' : '上传并分析'}}
+    </button>
+    <view wx:if="{{loading && uploadProgress}}" class="progress-text">上传进度：{{uploadProgress}}%</view>
+  </view>
+
+  <view class="card tips-card">
+    <view class="section-title">版本说明</view>
+    <view class="tip-item">• 当前版已增加：后端状态检测、模型状态显示、本地规则回退</view>
+    <view class="tip-item">• 未配置 API Key 时：自动使用本地规则分析</view>
+    <view class="tip-item">• 配置大模型后：优先使用大模型增强，失败时自动回退</view>
+  </view>
+</view>

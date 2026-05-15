@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# secrets / environment
+.env
+*.env
+!.env.example
+
+# runtime uploads
+uploads/
+backend/uploads/
+
+# dependencies / build
+node_modules/
+miniprogram_npm/
+dist/
+.tmp/
+.temp/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+logs/

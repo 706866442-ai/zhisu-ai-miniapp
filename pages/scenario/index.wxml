@@ -1,0 +1,9 @@
+<view class="container">
+  <view class="list-card">
+    <view wx:for="{{scenarios}}" wx:key="title" class="list-item">
+      <view class="item-title">{{item.title}}</view>
+      <view class="item-desc">{{item.desc}}</view>
+      <view class="badge">{{item.badge}}</view>
+    </view>
+  </view>
+</view>

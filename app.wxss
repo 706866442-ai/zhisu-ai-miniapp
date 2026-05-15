@@ -1,0 +1,353 @@
+page {
+  background: #f5f6fa;
+  color: #1f2937;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+  box-sizing: border-box;
+}
+
+.banner-wrap {
+  padding: 24rpx 24rpx 0;
+}
+
+.banner {
+  height: 360rpx;
+  border-radius: 28rpx;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 55%, #F59E0B 100%);
+}
+
+.banner-mask {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 25%, rgba(255,255,255,.26) 0, rgba(255,255,255,0) 22%),
+    radial-gradient(circle at 82% 22%, rgba(255,255,255,.18) 0, rgba(255,255,255,0) 18%),
+    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.18));
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 34rpx 30rpx;
+  color: #fff;
+}
+
+.banner-title {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-bottom: 14rpx;
+}
+
+.banner-subtitle {
+  font-size: 24rpx;
+  line-height: 1.7;
+  opacity: .96;
+  width: 78%;
+}
+
+.banner-tags {
+  display: flex;
+  gap: 14rpx;
+  margin-top: 26rpx;
+  flex-wrap: wrap;
+}
+
+.banner-tag {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255,255,255,.18);
+  border: 1rpx solid rgba(255,255,255,.2);
+  font-size: 22rpx;
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  color: #24a0ff;
+  font-size: 24rpx;
+  padding: 26rpx 32rpx 12rpx;
+}
+
+.notice-icon {
+  font-size: 28rpx;
+}
+
+.quick-grid {
+  padding: 12rpx 24rpx 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.quick-item {
+  width: 24%;
+  text-align: center;
+}
+
+.quick-circle {
+  width: 108rpx;
+  height: 108rpx;
+  line-height: 108rpx;
+  border-radius: 54rpx;
+  margin: 0 auto 18rpx;
+  color: #fff;
+  font-size: 42rpx;
+  box-shadow: 0 14rpx 24rpx rgba(0,0,0,.08);
+}
+
+.quick-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.section {
+  padding: 28rpx 24rpx 0;
+}
+
+.section-title {
+  font-size: 52rpx;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #111827;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 84rpx;
+  bottom: 4rpx;
+  width: 94rpx;
+  height: 22rpx;
+  background: rgba(96, 165, 250, .35);
+  border-radius: 8rpx;
+  z-index: -1;
+}
+
+.tabs {
+  margin-top: 22rpx;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 0 12rpx;
+}
+
+.tab {
+  position: relative;
+  padding: 26rpx 16rpx 20rpx;
+  font-size: 28rpx;
+  color: #111827;
+}
+
+.tab.active {
+  color: #24a0ff;
+  font-weight: 600;
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 8rpx;
+  width: 72rpx;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: #24a0ff;
+}
+
+.cards {
+  padding: 20rpx 24rpx 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.card {
+  width: 48%;
+  background: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.card-cover {
+  height: 220rpx;
+  position: relative;
+}
+
+.cover-daily-1 { background: linear-gradient(135deg, #F9A8D4, #C084FC); }
+.cover-daily-2 { background: linear-gradient(135deg, #60A5FA, #38BDF8); }
+.cover-date-1 { background: linear-gradient(135deg, #FB7185, #F59E0B); }
+.cover-date-2 { background: linear-gradient(135deg, #A78BFA, #818CF8); }
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.30), rgba(255,255,255,0) 24%),
+    radial-gradient(circle at 80% 28%, rgba(255,255,255,.20), rgba(255,255,255,0) 18%),
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.12));
+}
+
+.cover-text {
+  position: absolute;
+  left: 20rpx;
+  bottom: 18rpx;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.card-title {
+  padding: 16rpx 18rpx 6rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.card-desc {
+  padding: 0 18rpx 18rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: #7b8190;
+}
+
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 116rpx;
+  background: rgba(255,255,255,.96);
+  border-top: 1rpx solid #eceef5;
+  display: flex;
+  z-index: 99;
+}
+
+.bottom-item {
+  flex: 1;
+  text-align: center;
+  padding-top: 14rpx;
+  color: #9aa1af;
+  font-size: 22rpx;
+}
+
+.bottom-item.active {
+  color: #4f6fff;
+}
+
+.bottom-icon {
+  display: block;
+  font-size: 42rpx;
+  line-height: 1;
+  margin-bottom: 6rpx;
+}
+
+.panel {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 28rpx;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  margin-bottom: 18rpx;
+}
+
+.face-box {
+  width: 100%;
+  height: 320rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #F3E8FF, #DBEAFE);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7C3AED;
+  font-size: 28rpx;
+  margin-bottom: 22rpx;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #8B5CF6, #EC4899);
+  color: #fff;
+  text-align: center;
+  border-radius: 999rpx;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 1rpx dashed #e5e7eb;
+  font-size: 26rpx;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.tag {
+  padding: 10rpx 18rpx;
+  background: #f3e8ff;
+  color: #7c3aed;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.list-card {
+  margin: 24rpx;
+  background: #fff;
+  border-radius: 22rpx;
+  overflow: hidden;
+}
+
+.list-item {
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid #f0f2f6;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.item-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.item-desc {
+  font-size: 23rpx;
+  color: #7b8190;
+  margin-top: 8rpx;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 10rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-size: 22rpx;
+}
