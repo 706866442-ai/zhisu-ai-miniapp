@@ -1,0 +1,164 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff7fb 0%, #f7f2ff 100%);
+  padding: 48rpx 30rpx;
+  box-sizing: border-box;
+  color: #2d2635;
+}
+
+.loading-card,
+.progress-card,
+.error-card,
+.note-card {
+  background: #ffffff;
+  border-radius: 34rpx;
+  box-shadow: 0 18rpx 48rpx rgba(168, 116, 155, 0.14);
+  box-sizing: border-box;
+}
+
+.loading-card {
+  padding: 56rpx 36rpx 42rpx;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.halo {
+  width: 136rpx;
+  height: 136rpx;
+  margin: 0 auto 28rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3a8c9, #8f75ff);
+  box-shadow: 0 0 0 18rpx rgba(243, 168, 201, 0.16), 0 0 0 38rpx rgba(143, 117, 255, 0.08);
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #342239;
+}
+
+.subtitle {
+  margin-top: 16rpx;
+  font-size: 27rpx;
+  color: #756b7c;
+  line-height: 1.7;
+}
+
+.progress-card {
+  margin-top: 26rpx;
+  padding: 28rpx 30rpx;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+  opacity: 0.52;
+}
+
+.step.active {
+  opacity: 1;
+}
+
+.dot {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  border-radius: 50%;
+  text-align: center;
+  background: #eee8f6;
+  color: #8a7a96;
+  font-size: 24rpx;
+  font-weight: 700;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+
+.step.active .dot {
+  background: #f5d4e6;
+  color: #9a4d72;
+}
+
+.step.done .dot {
+  background: #8f75ff;
+  color: #ffffff;
+}
+
+.step-title {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #342239;
+}
+
+.step-desc {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #867c8d;
+  line-height: 1.6;
+}
+
+.error-card {
+  margin-top: 26rpx;
+  padding: 30rpx;
+  background: #fff8f2;
+  border: 1rpx solid #f5dcc9;
+}
+
+.error-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #8b4d31;
+}
+
+.error-desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #7d6d62;
+  line-height: 1.7;
+}
+
+.error-actions {
+  margin-top: 24rpx;
+  display: flex;
+}
+
+.primary-btn,
+.secondary-btn {
+  flex: 1;
+  height: 78rpx;
+  line-height: 78rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 27rpx;
+}
+
+.primary-btn {
+  background: #e87da6;
+  color: #ffffff;
+  margin-left: 14rpx;
+}
+
+.secondary-btn {
+  background: #ffffff;
+  color: #8d5a76;
+  border: 1rpx solid #f1d8e5;
+}
+
+.note-card {
+  margin-top: 26rpx;
+  padding: 28rpx;
+}
+
+.note-title {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #5b4663;
+}
+
+.note-text {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #7f7487;
+  line-height: 1.7;
+}

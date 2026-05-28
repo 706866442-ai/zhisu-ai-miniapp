@@ -1,20 +1,18 @@
 # Python
 __pycache__/
-*.py[cod]
+*.pyc
 .venv/
 venv/
-env/
 
-# secrets / environment
+# Env
 .env
 *.env
-!.env.example
 
-# runtime uploads
+# Uploads
 uploads/
 backend/uploads/
 
-# dependencies / build
+# WeChat / Node
 node_modules/
 miniprogram_npm/
 dist/
@@ -26,7 +24,4 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
-
-# logs
 *.log
-logs/

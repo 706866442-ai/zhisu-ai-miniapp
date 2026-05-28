@@ -1,0 +1,20 @@
+.page { min-height: 100vh; padding: 30rpx 28rpx 42rpx; box-sizing: border-box; }
+.top-card { background: linear-gradient(135deg, #f6bd45, #f15f9f); color: #ffffff; border-radius: 34rpx; padding: 38rpx 32rpx; }
+.eyebrow { font-size: 21rpx; letter-spacing: 4rpx; font-weight: 900; color: #fffdf4; margin-bottom: 12rpx; }
+.title { font-size: 46rpx; font-weight: 900; margin-bottom: 16rpx; }
+.desc { font-size: 26rpx; line-height: 1.7; color: #fffaf2; }
+.quote-card, .growth-card, .journal-card { background: #ffffff; border-radius: 30rpx; padding: 30rpx; margin-top: 24rpx; box-sizing: border-box; }
+.quote-title, .card-title { font-size: 32rpx; font-weight: 900; margin-bottom: 14rpx; }
+.quote-text { font-size: 30rpx; line-height: 1.7; color: #8a4b12; background: #fff8e8; border-radius: 22rpx; padding: 24rpx; }
+.section-title { font-size: 32rpx; font-weight: 900; margin: 30rpx 4rpx 16rpx; }
+.care-card { display: flex; background: #ffffff; border-radius: 26rpx; padding: 26rpx; margin-bottom: 18rpx; }
+.care-icon { width: 72rpx; height: 72rpx; line-height: 72rpx; border-radius: 36rpx; background: #fff3e5; text-align: center; font-size: 34rpx; margin-right: 20rpx; flex-shrink: 0; }
+.care-title { font-size: 29rpx; font-weight: 900; margin-bottom: 8rpx; }
+.care-desc, .card-desc { font-size: 25rpx; color: #6b7280; line-height: 1.7; }
+.stats-row { display: flex; margin-top: 22rpx; }
+.stat-box { flex: 1; background: #fff8e8; border-radius: 22rpx; padding: 24rpx 10rpx; text-align: center; margin-right: 18rpx; }
+.stat-box:last-child { margin-right: 0; }
+.stat-num { font-size: 44rpx; font-weight: 900; color: #d97706; }
+.stat-label { font-size: 24rpx; color: #8a8196; margin-top: 6rpx; }
+.primary-btn { border-radius: 24rpx; padding: 27rpx 20rpx; text-align: center; font-size: 29rpx; font-weight: 900; margin-top: 20rpx; background: #f59e0b; color: #ffffff; }
+.journal-input { width: 100%; min-height: 180rpx; background: #faf7ff; border-radius: 22rpx; padding: 22rpx; box-sizing: border-box; margin-top: 18rpx; font-size: 26rpx; line-height: 1.6; }

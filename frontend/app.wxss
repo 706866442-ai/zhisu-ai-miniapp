@@ -1,0 +1,21 @@
+page {
+  background: #f7f4fb;
+  color: #1f1726;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.safe-bottom {
+  height: 42rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 30rpx;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.primary-gradient {
+  background: linear-gradient(135deg, #7c5cff 0%, #f15f9f 58%, #f7a64a 100%);
+  color: #ffffff;
+}

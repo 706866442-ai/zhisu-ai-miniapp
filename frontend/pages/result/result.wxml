@@ -1,0 +1,178 @@
+<view class="page">
+  <view class="top-card">
+    <image wx:if="{{imagePath}}" class="photo" mode="aspectFill" src="{{imagePath}}"></image>
+    <view wx:else class="photo-empty">智塑</view>
+    <view class="top-overlay">
+      <view class="top-label">{{hasFace ? '专属妆造方案' : '照片需要调整'}}</view>
+      <view class="top-title">{{result.makeupStyle}}</view>
+      <view class="top-subtitle">{{result.scenarioName}} · {{result.styleName}} · {{result.profileName || '日常生活'}}</view>
+    </view>
+  </view>
+
+  <view class="summary-card {{hasFace ? 'ok' : 'warn'}}">
+    <view class="summary-top">
+      <view class="summary-icon">✦</view>
+      <view class="summary-content">
+        <view class="summary-label">整体建议</view>
+        <view class="summary-title">{{result.summary}}</view>
+      </view>
+    </view>
+
+    <view class="keyword-row">
+      <view wx:for="{{result.keywords}}" wx:key="index" class="keyword">{{item}}</view>
+      <view class="keyword scene">{{result.scenarioName}}</view>
+      <view class="keyword scene">{{result.styleName}}</view>
+    </view>
+
+    <view class="source-row">
+      <view class="source-pill {{aiSourceClass}}">{{aiSourceText}}</view>
+      <view class="source-detail">耗时：{{result.llm.durationMs || 0}}ms</view>
+    </view>
+    <view class="save-note">已自动保存到本地历史记录，可随时回看。</view>
+  </view>
+
+  <view wx:if="{{result.llmError}}" class="notice-card">
+    <view class="notice-title">已生成基础参考</view>
+    <view class="notice-text">本次 AI 建议暂未完整返回，系统已先为你生成基础妆造方案。你可以稍后重新分析，或直接参考当前建议。</view>
+  </view>
+
+
+
+  <view class="section-card" wx:if="{{result.visualAnalysis && result.visualAnalysis.makeupFocus}}">
+    <view class="card-title">视觉模型参考</view>
+    <view class="info-grid">
+      <view class="info-item full">
+        <view class="info-label">妆造重点</view>
+        <view class="info-value">{{result.visualAnalysis.makeupFocus}}</view>
+      </view>
+      <view class="info-item full">
+        <view class="info-label">照片建议</view>
+        <view class="info-value">{{result.visualAnalysis.photoQuality}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card compact-card">
+    <view class="card-title">面容基础参考</view>
+    <view class="info-grid">
+      <view class="info-item">
+        <view class="info-label">脸型参考</view>
+        <view class="info-value">{{result.faceShape}}</view>
+      </view>
+      <view class="info-item">
+        <view class="info-label">色调参考</view>
+        <view class="info-value">{{result.skinTone}}</view>
+      </view>
+      <view class="info-item full">
+        <view class="info-label">照片参考</view>
+        <view class="info-value">{{result.quality}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card makeup-card">
+    <view class="card-title">妆容建议</view>
+    <view class="makeup-grid">
+      <view class="advice-block">
+        <view class="advice-label">底妆</view>
+        <view class="advice-text">{{result.baseMakeup}}</view>
+      </view>
+      <view class="advice-block">
+        <view class="advice-label">眼妆</view>
+        <view class="advice-text">{{result.eyeMakeup}}</view>
+      </view>
+      <view class="advice-block">
+        <view class="advice-label">腮红</view>
+        <view class="advice-text">{{result.blush}}</view>
+      </view>
+      <view class="advice-block">
+        <view class="advice-label">唇妆</view>
+        <view class="advice-text">{{result.lip}}</view>
+      </view>
+      <view class="advice-block full">
+        <view class="advice-label">发型与整体氛围</view>
+        <view class="advice-text">{{result.hairAdvice}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="scene-card">
+    <view class="scene-title">场景化建议</view>
+    <view class="scene-text">{{result.sceneAdvice}}</view>
+  </view>
+
+  <view class="guide-card">
+    <view class="guide-title">本次妆容目标</view>
+    <view class="guide-text">{{result.makeupGoal || '完成一个自然、协调、适合当前场景的妆容。'}}</view>
+    <view class="guide-subtitle">为什么这样推荐</view>
+    <view class="guide-text small">{{result.suitabilityReason || '该方案结合场景和风格偏好生成，建议按个人喜好微调。'}}</view>
+  </view>
+
+  <view class="section-card">
+    <view class="card-title">建议准备</view>
+    <view class="kit-row">
+      <view wx:for="{{result.toolKit}}" wx:key="index" class="kit-chip">{{item}}</view>
+      <view wx:if="{{!result.toolKit || result.toolKit.length === 0}}" class="kit-chip">轻薄底妆</view>
+      <view wx:if="{{!result.toolKit || result.toolKit.length === 0}}" class="kit-chip">自然眉笔</view>
+      <view wx:if="{{!result.toolKit || result.toolKit.length === 0}}" class="kit-chip">低饱和唇色</view>
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="card-title">完整上妆流程</view>
+    <block wx:if="{{result.routineSteps && result.routineSteps.length}}">
+      <view wx:for="{{result.routineSteps}}" wx:key="index" class="routine-item">
+        <view class="step-num">{{index + 1}}</view>
+        <view class="routine-content">
+          <view class="routine-title">{{item.title}}</view>
+          <view class="routine-action">{{item.action}}</view>
+          <view wx:if="{{item.reason}}" class="routine-reason">{{item.reason}}</view>
+        </view>
+      </view>
+    </block>
+    <block wx:else>
+      <view wx:for="{{displaySteps}}" wx:key="index" class="step-item">
+        <view class="step-num">{{index + 1}}</view>
+        <view class="step-text">{{item}}</view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section-card" wx:if="{{result.avoidList && result.avoidList.length}}">
+    <view class="card-title">容易踩坑的地方</view>
+    <view wx:for="{{result.avoidList}}" wx:key="index" class="avoid-item">{{item}}</view>
+  </view>
+
+  <view class="guide-card" wx:if="{{result.touchUpAdvice}}">
+    <view class="guide-title">补妆与维持</view>
+    <view class="guide-text">{{result.touchUpAdvice}}</view>
+  </view>
+
+  <view class="section-card">
+    <view class="card-title">温馨提示</view>
+    <view wx:for="{{result.tips}}" wx:key="index" class="tip-item">{{item}}</view>
+    <view wx:if="{{!result.tips || result.tips.length === 0}}" class="tip-item">建议仅供参考，可以结合个人喜好和实际场景灵活调整。</view>
+  </view>
+
+
+
+  <view class="section-card feedback-card">
+    <view class="card-title">这次方案对你有帮助吗？</view>
+    <view class="feedback-row">
+      <view class="feedback-btn" data-action="like" bindtap="submitFeedback">喜欢</view>
+      <view class="feedback-btn" data-action="adopt" bindtap="submitFeedback">准备尝试</view>
+      <view class="feedback-btn" data-action="adjust" bindtap="submitFeedback">还想调整</view>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <view class="primary-btn" bindtap="backFace">重新分析</view>
+    <view class="secondary-btn" bindtap="goHistory">历史记录</view>
+  </view>
+  <view class="action-row small">
+    <view class="secondary-btn" bindtap="copySummary">复制方案</view>
+    <view class="secondary-btn" bindtap="backHome">返回首页</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

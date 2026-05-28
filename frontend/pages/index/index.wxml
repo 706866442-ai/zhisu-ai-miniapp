@@ -1,0 +1,85 @@
+<view class="page">
+  <view class="hero primary-gradient">
+    <view class="hero-title">智塑</view>
+    <view class="hero-desc">基于面部特征分析、场景理解与大模型建议，输出更适合个人风格的 AI 形象方案。</view>
+    <view class="tag-row">
+      <view class="hero-tag">AI测脸</view>
+      <view class="hero-tag">妆造推荐</view>
+      <view class="hero-tag">穿搭搭配</view>
+      <view class="hero-tag">健康审美</view>
+    </view>
+  </view>
+
+  <view class="notice">🔔 点击下方模块，切换不同形象服务与风格方案</view>
+
+
+  <view class="profile-card">
+    <view class="card-title">选择你的形象场景</view>
+    <view class="card-desc">当前身份会影响妆造和穿搭推荐重点：{{currentProfileName}}</view>
+    <view class="profile-grid">
+      <view wx:for="{{profileOptions}}" wx:key="value" class="profile-item {{item.value === currentProfile ? 'active' : ''}}" data-value="{{item.value}}" bindtap="selectProfile">
+        <view class="profile-name">{{item.name}}</view>
+        <view class="profile-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="module-row">
+    <view class="module-item" data-target="makeup" bindtap="goModule">
+      <view class="module-circle blue">妆</view>
+      <view class="module-name">妆造推荐</view>
+    </view>
+    <view class="module-item" data-target="outfit" bindtap="goModule">
+      <view class="module-circle green">衣</view>
+      <view class="module-name">服装搭配</view>
+    </view>
+    <view class="module-item" data-target="ar" bindtap="goModule">
+      <view class="module-circle red">景</view>
+      <view class="module-name">AR可视化</view>
+    </view>
+    <view class="module-item" data-target="care" bindtap="goModule">
+      <view class="module-circle yellow">心</view>
+      <view class="module-name">心理关怀</view>
+    </view>
+  </view>
+
+  <view class="section-title">形象学习</view>
+  <view class="tab-card">
+    <view class="learn-tabs">
+      <view class="learn-tab {{activeScene === 'daily' ? 'active' : ''}}" data-value="daily" bindtap="switchScene">日常场景</view>
+      <view class="learn-tab {{activeScene === 'date' ? 'active' : ''}}" data-value="date" bindtap="switchScene">约会场景</view>
+    </view>
+    <view class="learn-grid">
+      <view wx:for="{{learnCards}}" wx:key="title" class="learn-card" data-target="{{item.target}}" bindtap="openLearn">
+        <view class="learn-cover {{item.color}}">
+          <view class="learn-badge">{{item.badge}}</view>
+        </view>
+        <view class="learn-title">{{item.title}}</view>
+        <view class="learn-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="status-card">
+    <view class="card-head">
+      <view>
+        <view class="card-title">系统状态</view>
+        <view class="card-desc">确认后端与大模型是否可用</view>
+      </view>
+      <view class="status-pill {{backendStatusClass}}">{{backendStatus}}</view>
+    </view>
+    <view class="info-line"><text class="info-label">后端</text><text class="info-value">{{backendDetail}}</text></view>
+    <view class="info-line"><text class="info-label">模型</text><text class="info-value">{{modelDetail}}</text></view>
+    <view class="button-row">
+      <view class="outline-btn" bindtap="checkBackend">检测后端</view>
+      <view class="outline-btn" bindtap="checkModel">检测模型</view>
+    </view>
+  </view>
+
+  <view class="plan-card">
+    <view class="card-title">当前版本定位</view>
+    <view class="plan-text">当前已将可运行的 AI 测脸与千问妆造建议能力放入「妆造推荐」模块；「服装搭配」「AR可视化」「心理关怀」先作为产品化前端模块搭建，后续逐步接入更完整能力。</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

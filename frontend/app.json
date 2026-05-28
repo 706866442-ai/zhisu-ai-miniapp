@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/makeup/makeup",
+    "pages/analyzing/analyzing",
+    "pages/outfit/outfit",
+    "pages/ar-preview/ar-preview",
+    "pages/care/care",
+    "pages/result/result",
+    "pages/history/history"
+  ],
+  "window": {
+    "navigationBarTitleText": "智塑",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f4fb"
+  },
+  "tabBar": {
+    "color": "#8a8196",
+    "selectedColor": "#7c5cff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/makeup/makeup",
+        "text": "妆造"
+      },
+      {
+        "pagePath": "pages/outfit/outfit",
+        "text": "穿搭"
+      },
+      {
+        "pagePath": "pages/ar-preview/ar-preview",
+        "text": "AR预览"
+      },
+      {
+        "pagePath": "pages/care/care",
+        "text": "成长"
+      }
+    ]
+  }
+}

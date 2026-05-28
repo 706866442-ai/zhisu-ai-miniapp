@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="loading-card">
+    <view class="halo"></view>
+    <view class="title">正在生成专属妆造方案</view>
+    <view class="subtitle">请稍等，系统正在结合照片、场景与风格偏好整理建议。</view>
+  </view>
+
+  <view class="progress-card">
+    <view wx:for="{{steps}}" wx:key="index" class="step {{index <= activeStep ? 'active' : ''}} {{index < activeStep ? 'done' : ''}}">
+      <view class="dot">{{index < activeStep ? '✓' : index + 1}}</view>
+      <view class="step-content">
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="error-card">
+    <view class="error-title">分析暂未完成</view>
+    <view class="error-desc">{{errorMessage}}</view>
+    <view class="error-actions">
+      <view class="secondary-btn" bindtap="backMakeup">重新选择</view>
+      <view class="primary-btn" bindtap="retry">再试一次</view>
+    </view>
+  </view>
+
+  <view class="note-card">
+    <view class="note-title">隐私说明</view>
+    <view class="note-text">照片仅用于本次妆造分析。结果会保存在本地历史记录中，可在历史页手动清空。</view>
+  </view>
+</view>

@@ -1,0 +1,294 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff7fb 0%, #f8f3ff 100%);
+  padding: 28rpx;
+  box-sizing: border-box;
+  color: #2d2635;
+}
+
+.hero-card,
+.section-card,
+.ethic-card {
+  border-radius: 36rpx;
+  box-sizing: border-box;
+  box-shadow: 0 18rpx 48rpx rgba(168, 116, 155, 0.14);
+}
+
+.hero-card {
+  padding: 42rpx 34rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ea80aa 0%, #8f75ff 100%);
+}
+
+.eyebrow {
+  font-size: 22rpx;
+  letter-spacing: 4rpx;
+  opacity: 0.86;
+  margin-bottom: 12rpx;
+}
+
+.title {
+  font-size: 48rpx;
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+.desc {
+  margin-top: 18rpx;
+  font-size: 27rpx;
+  line-height: 1.7;
+  opacity: 0.95;
+}
+
+.trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 26rpx;
+}
+
+.trust-pill {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 23rpx;
+  margin-right: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.section-card,
+.ethic-card {
+  margin-top: 24rpx;
+  padding: 30rpx;
+  background: #ffffff;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: #342239;
+}
+
+.section-subtitle {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8a8092;
+}
+
+.text-action {
+  font-size: 26rpx;
+  color: #e56f9f;
+  font-weight: 700;
+}
+
+.upload-card {
+  margin-top: 24rpx;
+  height: 420rpx;
+  border-radius: 30rpx;
+  overflow: hidden;
+  background: #fbf3f8;
+  border: 2rpx dashed #e7cbdc;
+}
+
+.upload-card.has-image {
+  border-style: solid;
+  border-color: #f0d4e3;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+}
+
+.placeholder {
+  height: 420rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera-icon {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 90rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #e783ac;
+  font-size: 58rpx;
+  box-shadow: 0 12rpx 28rpx rgba(178, 112, 153, 0.16);
+}
+
+.placeholder-title {
+  margin-top: 20rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #4b3b51;
+}
+
+.placeholder-desc {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #998fa1;
+}
+
+.photo-guide {
+  margin-top: 18rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.guide-item {
+  font-size: 22rpx;
+  color: #8b6178;
+  background: #fff1f7;
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  margin-right: 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.scenario-list {
+  margin-top: 20rpx;
+}
+
+.scenario-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 22rpx;
+  margin-bottom: 16rpx;
+  border-radius: 24rpx;
+  background: #faf7fb;
+  border: 2rpx solid transparent;
+}
+
+.scenario-card.active {
+  background: #fff0f7;
+  border-color: #e98bb2;
+}
+
+.scenario-name {
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #3c2a42;
+}
+
+.scenario-desc {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: #8b8191;
+}
+
+.scenario-check {
+  width: 42rpx;
+  height: 42rpx;
+  line-height: 42rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #e98bb2;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.style-grid {
+  margin-top: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.style-card {
+  width: 48%;
+  min-height: 126rpx;
+  padding: 22rpx 18rpx;
+  margin-bottom: 18rpx;
+  border-radius: 24rpx;
+  background: #faf7fb;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.style-card.active {
+  background: #f6f1ff;
+  border-color: #9a83ff;
+}
+
+.style-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3b2a42;
+}
+
+.style-desc {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8c8193;
+  line-height: 1.4;
+}
+
+.ethic-card {
+  background: #fffaf4;
+  border: 1rpx solid #f1dcc4;
+}
+
+.ethic-title {
+  font-size: 28rpx;
+  font-weight: 800;
+  color: #7a5431;
+}
+
+.ethic-text {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  color: #74665b;
+  line-height: 1.7;
+}
+
+.primary-btn,
+.secondary-btn {
+  height: 94rpx;
+  line-height: 94rpx;
+  border-radius: 999rpx;
+  text-align: center;
+  font-size: 30rpx;
+  margin-top: 22rpx;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #e87da6, #8f75ff);
+  color: #ffffff;
+  font-weight: 800;
+  box-shadow: 0 16rpx 34rpx rgba(232, 125, 166, 0.28);
+}
+
+.primary-btn.disabled {
+  opacity: 0.48;
+}
+
+.secondary-btn {
+  background: #ffffff;
+  color: #8d5a76;
+  border: 1rpx solid #f1d8e5;
+}
+
+.safe-bottom {
+  height: 52rpx;
+}
+
+.guide-item.good {
+  background: #f0fbf6;
+  color: #4a8062;
+}
+
+.guide-item.avoid {
+  background: #fff7ed;
+  color: #95613b;
+}

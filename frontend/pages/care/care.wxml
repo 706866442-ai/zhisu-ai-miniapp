@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="top-card">
+    <view class="eyebrow">GROWTH CARE</view>
+    <view class="title">心理关怀与形象成长</view>
+    <view class="desc">妆造和穿搭是表达自己的方式，不是评价个人价值的标准。这里提供健康审美、自信表达和历史记录入口。</view>
+  </view>
+
+  <view class="quote-card">
+    <view class="quote-title">今日提醒</view>
+    <view class="quote-text">{{dailyQuote}}</view>
+  </view>
+
+  <view class="section-title">健康审美小课堂</view>
+  <view class="care-list">
+    <view wx:for="{{careCards}}" wx:key="title" class="care-card">
+      <view class="care-icon">{{item.icon}}</view>
+      <view class="care-body">
+        <view class="care-title">{{item.title}}</view>
+        <view class="care-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="growth-card">
+    <view class="card-title">形象成长档案</view>
+    <view class="card-desc">先使用本地历史记录模拟“成长档案”。后续可以加入偏好、反馈和长期风格报告。</view>
+    <view class="stats-row">
+      <view class="stat-box">
+        <view class="stat-num">{{historyCount}}</view>
+        <view class="stat-label">本地记录</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-num">{{llmCount}}</view>
+        <view class="stat-label">AI建议</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-num">{{serverFeedbackCount}}</view>
+        <view class="stat-label">反馈记录</view>
+      </view>
+    </view>
+    <view class="card-desc">常用场景：{{topScenesText}}</view>
+    <view class="primary-btn" bindtap="goHistory">查看历史记录</view>
+  </view>
+
+  <view class="journal-card">
+    <view class="card-title">今日形象日记</view>
+    <view class="card-desc">记录一个你今天满意的状态，不必和别人比较。</view>
+    <textarea class="journal-input" maxlength="120" value="{{journalText}}" bindinput="onJournalInput" placeholder="例如：今天的穿搭很舒服，状态也不错。"></textarea>
+    <view class="primary-btn" bindtap="saveJournal">保存今日记录</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

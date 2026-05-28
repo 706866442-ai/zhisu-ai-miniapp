@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="top-card">
+    <view class="eyebrow">STYLE PREVIEW</view>
+    <view class="title">形象可视化预览</view>
+    <view class="desc">当前为可落地的方案式预览：整合最近一次妆造分析、全身照和衣橱穿搭方案。真实 AR 试妆试穿作为后续增强功能。</view>
+  </view>
+
+  <view class="preview-card">
+    <view class="phone-frame">
+      <image wx:if="{{imagePath}}" class="preview-img" mode="aspectFill" src="{{imagePath}}"></image>
+      <view wx:else class="preview-empty">
+        <view class="empty-icon">AR</view>
+        <view class="empty-text">暂无预览图</view>
+      </view>
+      <view class="overlay-card">
+        <view class="overlay-title">{{outfit.title}}</view>
+        <view class="overlay-sub">{{outfit.outfitFormula}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-row">
+    <view class="mini-btn" bindtap="choosePhoto">选择预览图</view>
+    <view class="mini-btn" bindtap="loadLatest">读取最近方案</view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-title">衣橱穿搭预览</view>
+    <view class="info-text">{{outfit.summary}}</view>
+    <view class="tag-row">
+      <view wx:for="{{outfit.keywords}}" wx:key="*this" class="tag">{{item}}</view>
+    </view>
+    <view class="info-line"><text class="label">公式</text><text>{{outfit.outfitFormula}}</text></view>
+    <view class="info-line"><text class="label">配色</text><text>{{outfitPaletteText}}</text></view>
+    <view wx:for="{{outfitPieces}}" wx:key="label" class="info-line"><text class="label">{{item.label}}</text><text>{{item.value}}</text></view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-title">已有衣服组合</view>
+    <view wx:if="{{ownedItems.length === 0}}" class="info-text">请先在穿搭模块生成衣橱搭配方案。</view>
+    <view wx:for="{{ownedItems}}" wx:key="*this" class="list-item">{{index + 1}}. {{item}}</view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-title">建议补充类型</view>
+    <view wx:if="{{shoppingList.length === 0}}" class="info-text">暂无补充建议。</view>
+    <view wx:for="{{shoppingList}}" wx:key="type" class="shop-item">
+      <view class="shop-title">{{item.type}}</view>
+      <view class="shop-reason">{{item.reason}}</view>
+    </view>
+  </view>
+
+  <view class="result-card">
+    <view class="card-title">妆造预览</view>
+    <view class="info-text">{{makeupSummary}}</view>
+    <view class="tag-row">
+      <view class="tag">{{makeupTitle}}</view>
+      <view class="tag">{{sceneText}}</view>
+    </view>
+  </view>
+
+  <view class="note-card">
+    <view class="note-title">后续 AR 升级方向</view>
+    <view class="note-text">下一阶段可以接入图像生成式预览或第三方试穿能力，将“推荐单品卡片”升级为更接近真实试穿的效果图。</view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
